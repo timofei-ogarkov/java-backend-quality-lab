@@ -117,6 +117,19 @@ class ReservationApiIntegrationTest {
     }
 
     @Test
+    void reserve_replayResponse_isIdenticalToOriginalResponse() throws Exception {
+        String first = postReservation(2, 4, "it-replay-body")
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString();
+
+        String replay = postReservation(2, 4, "it-replay-body")
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+
+        assertThat(replay).isEqualTo(first);
+    }
+
+    @Test
     void reserve_sameRequestKeyDifferentQty_returns409() throws Exception {
         postReservation(1, 2, "it-reuse").andExpect(status().isCreated());
 

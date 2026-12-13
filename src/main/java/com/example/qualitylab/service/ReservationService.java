@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Clock;
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -66,7 +67,7 @@ public class ReservationService {
         }
 
         item.decreaseStock(qty);
-        Reservation saved = reservations.save(new Reservation(itemId, qty, requestKey, Instant.now(clock)));
+        Reservation saved = reservations.save(new Reservation(itemId, qty, requestKey, now()));
         return new ReservationResult(saved, true);
     }
 
@@ -104,6 +105,16 @@ public class ReservationService {
             throw NotFoundException.item(itemId);
         }
         return reservations.findByItemIdOrderByIdAsc(itemId);
+    }
+
+    /**
+     * Current time truncated to microseconds, the precision of the TIMESTAMP
+     * column. Without truncation the 201 response would carry nanoseconds while
+     * a later replay (read back from the database) would not, so the "same"
+     * reservation would serialise differently (BUG-004).
+     */
+    private Instant now() {
+        return Instant.now(clock).truncatedTo(ChronoUnit.MICROS);
     }
 
     private static void validateReserveInput(Long itemId, Integer qty, String requestKey) {
