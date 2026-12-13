@@ -61,7 +61,7 @@ public class ReservationService {
             return new ReservationResult(original, false);
         }
 
-        if (qty > item.getStock()) {
+        if (qty >= item.getStock()) {
             throw ConflictException.insufficientStock(itemId, qty, item.getStock());
         }
 
