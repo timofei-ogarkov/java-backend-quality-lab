@@ -5,6 +5,7 @@ import com.example.qualitylab.exception.NotFoundException;
 import com.example.qualitylab.exception.ValidationException;
 import com.example.qualitylab.model.Item;
 import com.example.qualitylab.model.Reservation;
+import com.example.qualitylab.model.ReservationStatus;
 import com.example.qualitylab.repository.ItemRepository;
 import com.example.qualitylab.repository.ReservationRepository;
 import org.springframework.stereotype.Service;
@@ -13,7 +14,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 
 @Service
@@ -52,12 +52,9 @@ public class ReservationService {
         Item item = items.findByIdForUpdate(itemId)
                 .orElseThrow(() -> NotFoundException.item(itemId));
 
-        Optional<Reservation> previous = reservations.findByRequestKey(requestKey);
+        Optional<Reservation> previous = reservations.findFirstByItemIdAndQtyAndStatus(itemId, qty, ReservationStatus.ACTIVE);
         if (previous.isPresent()) {
             Reservation original = previous.get();
-            if (!Objects.equals(original.getItemId(), itemId) || original.getQty() != qty) {
-                throw ConflictException.requestKeyReused(requestKey);
-            }
             return new ReservationResult(original, false);
         }
 

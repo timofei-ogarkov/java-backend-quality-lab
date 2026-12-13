@@ -1,6 +1,7 @@
 package com.example.qualitylab.repository;
 
 import com.example.qualitylab.model.Reservation;
+import com.example.qualitylab.model.ReservationStatus;
 import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
@@ -18,6 +19,8 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
     Optional<Reservation> findByIdForUpdate(@Param("id") Long id);
 
     Optional<Reservation> findByRequestKey(String requestKey);
+
+    Optional<Reservation> findFirstByItemIdAndQtyAndStatus(Long itemId, int qty, ReservationStatus status);
 
     List<Reservation> findByItemIdOrderByIdAsc(Long itemId);
 }
