@@ -78,6 +78,10 @@ public class ReservationService {
         Reservation reservation = reservations.findByIdForUpdate(reservationId)
                 .orElseThrow(() -> NotFoundException.reservation(reservationId));
 
+        if (!reservation.isActive()) {
+            throw ConflictException.alreadyReleased(reservationId);
+        }
+
         Item item = items.findByIdForUpdate(reservation.getItemId())
                 .orElseThrow(() -> NotFoundException.item(reservation.getItemId()));
 
