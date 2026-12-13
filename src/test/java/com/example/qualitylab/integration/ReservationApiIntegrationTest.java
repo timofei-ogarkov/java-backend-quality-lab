@@ -128,6 +128,17 @@ class ReservationApiIntegrationTest {
     }
 
     @Test
+    void reserve_differentRequestKeysSamePayload_createsTwoReservations() throws Exception {
+        postReservation(1, 2, "order-A").andExpect(status().isCreated());
+        postReservation(1, 2, "order-B")
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.requestKey").value("order-B"));
+
+        assertAvailableStock(1, 96);
+        assertThat(reservationRepository.count()).isEqualTo(2);
+    }
+
+    @Test
     void reserve_rejectsQtyExceedingAvailableStock_with409() throws Exception {
         postReservation(4, 11, "it-overdraw")
                 .andExpect(status().isConflict())
