@@ -210,6 +210,17 @@ class ReservationServiceTest {
         assertThat(items.get(1L).getStock()).isEqualTo(8);
     }
 
+    @Test
+    void reserve_withDifferentRequestKeysButSamePayload_createsTwoSeparateReservations() {
+        ReservationResult a = service.reserve(1L, 2, "order-A");
+        ReservationResult b = service.reserve(1L, 2, "order-B");
+
+        assertThat(a.created()).isTrue();
+        assertThat(b.created()).isTrue();
+        assertThat(b.reservation().getId()).isNotEqualTo(a.reservation().getId());
+        assertThat(items.get(1L).getStock()).isEqualTo(6);
+    }
+
     // ---------- release ----------
 
     @Test
