@@ -175,14 +175,6 @@ QA documentation:
 - Concurrency is tested against H2; lock behaviour on other databases should
   be re-verified there.
 
-## AI-assisted workflow
-
-This project was built with AI assistance (Claude) for scaffolding, code and
-documentation drafts. The tests, the seeded bugs and their reports, and the
-manual test runs were reviewed and re-run by hand; the concurrency test was
-also checked against a deliberately broken (lock-free) version to confirm it
-actually detects the race.
-
 ## License
 
 [MIT](LICENSE)
