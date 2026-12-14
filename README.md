@@ -1,6 +1,6 @@
 # Java Backend Quality Lab
 
-[![CI](https://github.com/YOUR-GITHUB-USER/java-backend-quality-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR-GITHUB-USER/java-backend-quality-lab/actions/workflows/ci.yml)
+[![CI](https://github.com/timofei-ogarkov/java-backend-quality-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/timofei-ogarkov/java-backend-quality-lab/actions/workflows/ci.yml)
 
 A small Spring Boot REST API for reserving warehouse stock, built to show
 backend basics **and** QA discipline: 46 automated tests (unit, integration,
